@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: practice-desk
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: practice-desk-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: PRACTICE_DESK_SECRET
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "30"
+      - key: MAX_PDF_PAGES
+        value: "100"
